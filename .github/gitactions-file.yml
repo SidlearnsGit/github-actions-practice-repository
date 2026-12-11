@@ -1,0 +1,17 @@
+name: practice workflow
+on: push
+jobs:
+    push-job:
+        runs-on: ubuntu-latest
+        steps:
+          - name: get the code
+            uses: actions/checkout@v7
+          - name: dependencies
+            run: npm ci
+          - name: run lint script
+            run: npm run lint
+          - name: run build script
+            run: npm run build
+          - name: run test script
+            run: npm run test
+         
