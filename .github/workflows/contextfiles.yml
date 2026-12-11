@@ -1,7 +1,7 @@
 name: practice workflow context
-on: issues
+on: [issues,workflow_dispatch]
 jobs:
-    push-job:
+    context-job:
         runs-on: ubuntu-latest
         steps:
           - name: get the code
@@ -15,6 +15,6 @@ jobs:
           - name: run test script
             run: npm run test
           - name: issues context
-            run: echo "{{ toJSON(github) }}"
+            run: echo "${{ toJSON(github) }}"
           - name: deployment step
             run: echo "deployment success....!"
